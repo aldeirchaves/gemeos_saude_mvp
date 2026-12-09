@@ -1,0 +1,12 @@
+node_modules
+dist
+.output
+.vinxi
+.git
+.env
+.env.*
+!.env.example
+docs
+db
+apps
+infra
