@@ -46,7 +46,8 @@ Na frente do servidor, o Cloudflare gratuito (HTTPS, WAF básico, proteção con
 - Backup diário fora do servidor, com restauração testada.
 - Modelo de dados alinhado ao HL7 FHIR / RNDS; CNES e SIGTAP desde o MVP.
 
-As regras de acesso estão em `regras-de-acesso.md`; as de dados e privacidade, no `CLAUDE.md`.
+As regras de acesso estão em [regras-de-acesso.md](regras-de-acesso.md); as de dados
+e privacidade, nas [regras compartilhadas](../ia/agents/regras-do-projeto.md).
 
 ## Disponibilidade
 - Meta de 99,5% no piloto (servidor único) **[PENDENTE: confirmar]**.

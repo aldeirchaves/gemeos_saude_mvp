@@ -1,4 +1,8 @@
-# Routes
+# Convenções de rotas TanStack
+
+Referência trazida do template, originalmente em `src/routes/README.md`.
+Os caminhos e exemplos abaixo se referem à pasta `src/routes/` de `apps/web/`;
+não são um inventário das telas implementadas.
 
 TanStack Start uses **file-based routing**. Every `.tsx` file in this directory
 is a route. Do **not** create `src/pages/`, `src/routes/_app/index.tsx`, or

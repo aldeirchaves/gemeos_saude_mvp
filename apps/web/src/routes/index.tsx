@@ -63,6 +63,9 @@ const recursos = [
 function Landing() {
   return (
     <div className="min-h-screen bg-background">
+      <div role="note" className="bg-primary px-5 py-3 text-center text-sm text-primary-foreground">
+        Ambiente demonstrativo — dados fictícios, sem autenticação real. As alterações nas telas não são persistidas.
+      </div>
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <div className="flex items-center gap-3">
           <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-primary-foreground">
@@ -101,9 +104,9 @@ function Landing() {
               ambiente.
             </p>
             <p className="mx-auto mt-4 max-w-4xl text-base text-muted-foreground sm:text-lg">
-              A solução otimiza os processos de atendimento, apoia a tomada de decisão baseada em
-              dados e promove a transformação digital da saúde, garantindo a proteção das
-              informações e a conformidade com a Lei Geral de Proteção de Dados (LGPD).
+              Esta demonstração apresenta a proposta de navegação da plataforma. Segurança,
+              persistência e integração com os serviços de saúde serão desenvolvidas nas
+              próximas etapas do projeto.
             </p>
           </motion.div>
         </div>

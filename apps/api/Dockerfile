@@ -1,8 +1,19 @@
 # Build
-FROM node:22.12.0-alpine3.21 AS build
+FROM node:22.12.0-alpine3.21 AS dependencies
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
+
+FROM dependencies AS development
+RUN chown -R node:node /app
+USER node
+COPY --chown=node:node tsconfig.json tsconfig.build.json vitest.config.ts dev.sh ./
+COPY --chown=node:node src ./src
+COPY --chown=node:node test ./test
+EXPOSE 3000
+CMD ["sh", "dev.sh"]
+
+FROM dependencies AS build
 COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN npm run build && npm prune --omit=dev
