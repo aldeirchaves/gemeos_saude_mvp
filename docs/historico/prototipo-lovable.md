@@ -1,3 +1,7 @@
+> Registro histórico do plano do protótipo, originalmente em `.lovable/plan.md`.
+> Preservado para referência visual e de origem. Não representa o estado atual
+> de todas as rotas nem o escopo aprovado do MVP.
+
 # Gêmeos Saúde — Portal do Paciente (mobile-first)
 
 Versão modernizada e responsiva (priorizando celular) do sistema original, totalmente em português, usando **dados de exemplo** (sem login real nem banco de dados). Recria fielmente as funcionalidades, com visual atual.

@@ -1,8 +1,18 @@
 # Web (TanStack Start, base do Lovable). Imagens com versão fixa; execução sem root.
-FROM oven/bun:1.3.5-alpine AS build
+FROM oven/bun:1.3.5-alpine AS dependencies
 WORKDIR /app
 COPY package.json bun.lock bunfig.toml ./
 RUN bun install --frozen-lockfile
+
+# Opt-in local: preserva o estágio final compilado e mantém dependências no Linux.
+FROM dependencies AS development
+RUN chown -R bun:bun /app
+USER bun
+COPY --chown=bun:bun . .
+EXPOSE 3000
+CMD ["bun", "run", "dev", "--host", "0.0.0.0", "--port", "3000", "--strictPort"]
+
+FROM dependencies AS build
 COPY . .
 ENV NITRO_PRESET=node-server
 RUN bun run build

@@ -7,6 +7,22 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    server: {
+      watch: { usePolling: process.env.DEV_USE_POLLING === "true" },
+      ...(process.env.DEV_API_PROXY_TARGET
+        ? {
+            proxy: {
+              "/api": {
+                target: process.env.DEV_API_PROXY_TARGET,
+                changeOrigin: true,
+                rewrite: (path: string) => path.replace(/^\/api(?=\/|$)/, ""),
+              },
+            },
+          }
+        : {}),
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

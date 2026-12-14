@@ -1,6 +1,7 @@
 # Gêmeos Saúde — Regras de controle de acesso
 
-Definidas por Leandro Veiga em 02/12/2026. Estas regras são inegociáveis e estão resumidas na seção 6 do `CLAUDE.md`.
+Definidas por Leandro Veiga em 02/12/2026. Estas regras são inegociáveis e estão
+resumidas na seção 6 das [regras compartilhadas](../ia/agents/regras-do-projeto.md).
 
 ## Princípios
 1. **Negar por padrão:** ninguém acessa nada sem permissão explícita.

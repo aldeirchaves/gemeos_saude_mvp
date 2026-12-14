@@ -1,0 +1,12 @@
+# Documentação
+
+- [Estrutura e início do desenvolvimento](estrutura-do-projeto.md).
+- [Operação local](execucao-local.md).
+- [Commits, PR, revisão e CI/CD](fluxo-de-trabalho.md).
+- [Contexto e decisões](contexto-e-decisoes.md).
+- [Arquitetura proposta](arquitetura.md).
+- [Regras de acesso](regras-de-acesso.md).
+- [Padrões de saúde e integrações futuras](padroes-saude-e-integracoes.md).
+- [Decisões de arquitetura](adr/README.md).
+
+Referências específicas em `banco/` e `referencias/`; propostas substituídas em `historico/`.

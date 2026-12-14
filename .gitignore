@@ -31,12 +31,11 @@ dist-ssr
 *.sln
 *.sw?
 
-# Vari·veis de ambiente ó nunca versionar
+# Vari√°veis de ambiente - nunca versionar
 .env
 .env.*
 !.env.example
 
-# Vari·veis de ambiente ó nunca versionar
-.env
-.env.*
-!.env.example
+# Cache dos testes de scripts Python
+__pycache__/
+*.py[cod]

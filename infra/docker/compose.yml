@@ -30,14 +30,14 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD}
       APLICAR_SEED: ${APLICAR_SEED:-false}
     volumes:
-      - ./db:/db:ro
+      - ../../db:/db:ro
     entrypoint: ["sh", "/db/migrate.sh"]
     networks: [interna]
     restart: "no"
     mem_limit: 128m
 
   api:
-    build: ./apps/api
+    build: ../../apps/api
     depends_on:
       migrate: { condition: service_completed_successfully }
     environment:
@@ -47,7 +47,7 @@ services:
     mem_limit: 256m
 
   web:
-    build: .
+    build: ../../apps/web
     depends_on:
       api: { condition: service_healthy }
     ports:
