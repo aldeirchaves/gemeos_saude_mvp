@@ -1,0 +1,19 @@
+# Padroniza o fim de linha como LF (padrão Linux) em todo o repositório.
+# Evita que scripts quebrem nos contêineres Docker quando editados no Windows.
+* text=auto eol=lf
+
+# Arquivos que devem manter o fim de linha do Windows
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Arquivos binários
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.zip  binary
+*.woff binary
+*.woff2 binary
