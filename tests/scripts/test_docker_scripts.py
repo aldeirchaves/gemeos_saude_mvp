@@ -101,8 +101,8 @@ class DockerScriptsTest(unittest.TestCase):
                 up = next(call for call in self.calls() if "up" in call)
                 self.assertIn("--wait", up)
                 self.assertIn("--build", up)
-                self.assertIn(str(self.config / "compose.yml").replace("\\", "/"),
-                              [part.replace("\\", "/") for part in up])
+                self.assertTrue(any(Path(part).is_file() and Path(part).samefile(self.config / "compose.yml")
+                                    for part in up if part.endswith("compose.yml")))
                 before = (self.config / ".env").read_bytes()
                 down = self.run_script(backend, "down")
                 self.assertEqual(down.returncode, 0, down.stdout + down.stderr)

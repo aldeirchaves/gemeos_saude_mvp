@@ -40,7 +40,6 @@ gemeos_saude_mvp/
     subir.sh / descer.sh    atalhos Linux, via sh
     docker.sh              implementação POSIX
     verificar.py           checagem local de docs/scripts, com atalhos .bat/.sh
-    ci_changes.py          seleção de verificações e resultado consolidado de CI
   db/
     migrations/            mudanças SQL versionadas
     seed/                  dados exclusivamente fictícios

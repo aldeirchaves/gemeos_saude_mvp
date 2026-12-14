@@ -14,19 +14,18 @@ preferir squash merge quando disponível.
 
 ## Automação
 
-`.github/workflows/ci.yml` executa em PR, push na `main` e acionamento manual:
+`.github/workflows/ci.yml` executa em PR, push na `main` e acionamento manual.
+São apenas dois checks:
 
-- Documentação: links locais e metadados das skills.
-- Scripts: testes isolados Windows/Linux e validação do Compose.
-- API alterada: teste de health existente e build.
-- Web alterada: build pelo lockfile.
-- Banco alterado: migrations e reaplicação em banco descartável de CI.
-- `Pode integrar`: consolida resultados e rejeita falhas ou verificações necessárias não executadas.
+- API: instalar pelo lockfile, executar o teste de health existente e compilar.
+- Frontend: instalar pelo lockfile e gerar o build.
 
-As áreas são selecionadas por `scripts/ci_changes.py`. Não há deploy ou merge
-automático. CI verde não comprova regras clínicas ainda não implementadas.
-Para verificações locais opcionais: `python scripts/verificar.py docs` ou `scripts`.
-Rodar somente verificações relacionadas; não repetir builds/testes extensos sem necessidade.
+Sem containers de banco, matriz de sistemas ou seleção de áreas. Ambos precisam
+passar antes do merge por acordo da equipe. Os builds detectam falhas de compilação,
+mas não garantem ausência de bugs ou regras clínicas corretas. Não há deploy automático.
+
+Testes de scripts e documentação continuam disponíveis localmente, quando necessários:
+`python scripts/verificar.py scripts` ou `docs`. Não são bloqueios adicionais no CI.
 
 ## Permissões
 
