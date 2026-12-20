@@ -15,6 +15,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as GestaoRouteImport } from './routes/gestao'
 import { Route as ExamesRouteImport } from './routes/exames'
 import { Route as ConsultasRouteImport } from './routes/consultas'
+import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PacienteIndexRouteImport } from './routes/paciente.index'
 import { Route as MedicoIndexRouteImport } from './routes/medico.index'
@@ -67,6 +68,11 @@ const ExamesRoute = ExamesRouteImport.update({
 const ConsultasRoute = ConsultasRouteImport.update({
   id: '/consultas',
   path: '/consultas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CadastroRoute = CadastroRouteImport.update({
+  id: '/cadastro',
+  path: '/cadastro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -187,6 +193,7 @@ const MedicoProntuarioIdRoute = MedicoProntuarioIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cadastro': typeof CadastroRoute
   '/consultas': typeof ConsultasRouteWithChildren
   '/exames': typeof ExamesRouteWithChildren
   '/gestao': typeof GestaoRouteWithChildren
@@ -218,6 +225,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cadastro': typeof CadastroRoute
   '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
   '/saude': typeof SaudeRoute
@@ -247,6 +255,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cadastro': typeof CadastroRoute
   '/consultas': typeof ConsultasRouteWithChildren
   '/exames': typeof ExamesRouteWithChildren
   '/gestao': typeof GestaoRouteWithChildren
@@ -280,6 +289,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/cadastro'
     | '/consultas'
     | '/exames'
     | '/gestao'
@@ -311,6 +321,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cadastro'
     | '/login'
     | '/perfil'
     | '/saude'
@@ -339,6 +350,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/cadastro'
     | '/consultas'
     | '/exames'
     | '/gestao'
@@ -371,6 +383,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CadastroRoute: typeof CadastroRoute
   ConsultasRoute: typeof ConsultasRouteWithChildren
   ExamesRoute: typeof ExamesRouteWithChildren
   GestaoRoute: typeof GestaoRouteWithChildren
@@ -426,6 +439,13 @@ declare module '@tanstack/react-router' {
       path: '/consultas'
       fullPath: '/consultas'
       preLoaderRoute: typeof ConsultasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cadastro': {
+      id: '/cadastro'
+      path: '/cadastro'
+      fullPath: '/cadastro'
+      preLoaderRoute: typeof CadastroRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -656,6 +676,7 @@ const GestaoRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CadastroRoute: CadastroRoute,
   ConsultasRoute: ConsultasRouteWithChildren,
   ExamesRoute: ExamesRouteWithChildren,
   GestaoRoute: GestaoRouteWithChildren,

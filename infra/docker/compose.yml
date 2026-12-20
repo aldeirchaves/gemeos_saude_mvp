@@ -43,6 +43,11 @@ services:
     environment:
       API_PORT: 3000
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      # Autocadastro: sem estas variáveis o cadastro responde 503 (ver .env.example).
+      CPF_CRIPTO_CHAVE: ${CPF_CRIPTO_CHAVE:-}
+      CPF_HMAC_CHAVE: ${CPF_HMAC_CHAVE:-}
+      CPF_CHAVE_VERSAO: ${CPF_CHAVE_VERSAO:-1}
+      MUNICIPIOS_AUTOCADASTRO: ${MUNICIPIOS_AUTOCADASTRO:-}
     networks: [interna]
     mem_limit: 256m
 

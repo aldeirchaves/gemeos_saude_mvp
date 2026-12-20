@@ -2,11 +2,11 @@
 set -eu
 
 if [ "$#" -ne 1 ]; then
-  echo 'Uso: sh scripts/docker.sh up|dev|down|status|logs|config|migrate|doctor' >&2
+  echo 'Uso: sh scripts/docker.sh up|dev|down|status|logs|config|migrate|doctor|verificar-banco' >&2
   exit 1
 fi
 action=$1
-case "$action" in up|dev|down|status|logs|config|migrate|doctor) ;; *) echo 'Acao invalida.' >&2; exit 1 ;; esac
+case "$action" in up|dev|down|status|logs|config|migrate|doctor|verificar-banco) ;; *) echo 'Acao invalida.' >&2; exit 1 ;; esac
 script_dir=$(CDPATH= cd -P "$(dirname "$0")" && pwd)
 repo_root=$(dirname "$script_dir")
 config_dir="$repo_root/infra/docker"
@@ -84,7 +84,13 @@ case "$action" in
   logs)    set -- logs --tail 80 ;;
   config)  set -- config --quiet ;;
   migrate) set -- run --rm migrate ;;
+  verificar-banco) set -- exec -T db sh -c 'psql -X -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' ;;
 esac
+if [ "$action" = verificar-banco ]; then
+  # Somente leitura: envia o SQL ao psql do contêiner db.
+  if ! compose "$@" < "$script_dir/sql/verificar-autocadastro.sql"; then echo 'Verificacao falhou.' >&2; exit 1; fi
+  exit 0
+fi
 if ! compose "$@"; then
   echo 'Operacao falhou. Confira o Docker e execute sh scripts/docker.sh logs. Containers parciais podem permanecer; use descer.sh para parar.' >&2
   exit 1
