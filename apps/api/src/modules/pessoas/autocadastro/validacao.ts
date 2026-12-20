@@ -1,3 +1,4 @@
+import { validarEmail, validarNome, validarTelefone } from '../campos';
 import { cpfValido, normalizarCpf } from '../cpf';
 import type { MunicipioPermitido } from './config';
 import { TERMO_LGPD } from './termo';
@@ -21,7 +22,6 @@ export type ResultadoValidacao =
 
 const SENHA_MINIMA = 10;
 const SENHA_MAXIMA = 128;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function texto(valor: unknown): string | null {
   return typeof valor === 'string' ? valor : null;
@@ -45,8 +45,9 @@ export function validarAutocadastro(
   const campos: Record<string, string> = {};
   const c = (corpo && typeof corpo === 'object' ? corpo : {}) as Record<string, unknown>;
 
-  const nome = (texto(c.nomeCompleto) ?? '').trim().replace(/\s+/g, ' ');
-  if (nome.length < 3 || nome.length > 200) campos.nomeCompleto = 'Informe seu nome completo.';
+  const nomeValidado = validarNome(c.nomeCompleto);
+  if (!nomeValidado.ok) campos.nomeCompleto = nomeValidado.erro;
+  const nome = nomeValidado.ok ? nomeValidado.valor : '';
 
   const cpf = normalizarCpf(texto(c.cpf) ?? '');
   if (!cpfValido(cpf)) campos.cpf = 'CPF inválido. Confira os números digitados.';
@@ -57,17 +58,13 @@ export function validarAutocadastro(
   const municipioId = (texto(c.municipioId) ?? '').toLowerCase();
   if (!municipios.some((m) => m.id === municipioId)) campos.municipioId = 'Selecione um município da lista.';
 
-  const telefoneBruto = (texto(c.telefone) ?? '').trim();
-  const emailBruto = (texto(c.email) ?? '').trim();
-  const telefone = telefoneBruto ? telefoneBruto.replace(/\D/g, '') : null;
-  const email = emailBruto ? emailBruto.toLowerCase() : null;
-  if (telefone !== null && !/^\d{10,11}$/.test(telefone)) {
-    campos.telefone = 'Informe o telefone com DDD, com 10 ou 11 números.';
-  }
-  if (email !== null && (email.length > 254 || !EMAIL.test(email))) {
-    campos.email = 'Informe um e-mail válido.';
-  }
-  if (telefone === null && email === null) {
+  const telefoneValidado = validarTelefone(c.telefone);
+  const emailValidado = validarEmail(c.email);
+  if (!telefoneValidado.ok) campos.telefone = telefoneValidado.erro;
+  if (!emailValidado.ok) campos.email = emailValidado.erro;
+  const telefone = telefoneValidado.ok ? telefoneValidado.valor : null;
+  const email = emailValidado.ok ? emailValidado.valor : null;
+  if (telefoneValidado.ok && emailValidado.ok && telefone === null && email === null) {
     campos.contato = 'Informe um telefone ou um e-mail para contato.';
   }
 

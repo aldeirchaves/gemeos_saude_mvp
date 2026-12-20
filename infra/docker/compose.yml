@@ -48,6 +48,10 @@ services:
       CPF_HMAC_CHAVE: ${CPF_HMAC_CHAVE:-}
       CPF_CHAVE_VERSAO: ${CPF_CHAVE_VERSAO:-1}
       MUNICIPIOS_AUTOCADASTRO: ${MUNICIPIOS_AUTOCADASTRO:-}
+      # PROVISÓRIO (só dev): fixa qual paciente fictício é o "logado" até existir login. Ver .env.example.
+      PERFIL_IDENTIFICACAO_DEV: ${PERFIL_IDENTIFICACAO_DEV:-false}
+      PERFIL_DEV_PACIENTE_ID: ${PERFIL_DEV_PACIENTE_ID:-}
+      PERFIL_DEV_MUNICIPIO_ID: ${PERFIL_DEV_MUNICIPIO_ID:-}
     networks: [interna]
     mem_limit: 256m
 

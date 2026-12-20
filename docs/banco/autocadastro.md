@@ -20,6 +20,8 @@
 O cadastro grava, em uma única transação: paciente, credencial (hash da senha) e consentimento LGPD (aceite, versão
 do termo, finalidade e data). Se qualquer passo falhar, nada é gravado.
 
+O perfil do paciente (consultar e editar) vem na etapa seguinte: [perfil-paciente.md](perfil-paciente.md).
+
 ## Por que a senha fica em tabela separada (V003)
 
 A V003 não é um remendo para caber o campo de senha: é o desenho. Identidade (`pessoas.paciente`) e acesso

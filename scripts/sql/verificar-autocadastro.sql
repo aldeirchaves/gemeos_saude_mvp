@@ -46,3 +46,20 @@ SELECT (SELECT count(*) FROM pessoas.paciente p
        (SELECT count(*) FROM pessoas.paciente p
         WHERE NOT EXISTS (SELECT 1 FROM pessoas.consentimento_lgpd l WHERE l.paciente_id = p.id AND l.acao = 'aceite')) AS pacientes_sem_aceite,
        (SELECT count(DISTINCT municipio_id) FROM pessoas.paciente) AS municipios_em_uso;
+
+\echo '== Ids internos dos pacientes (UUID; sem dado pessoal; use no .env do perfil em desenvolvimento)'
+SELECT id AS paciente_id, municipio_id FROM pessoas.paciente ORDER BY criado_em LIMIT 5;
+
+\echo '== Perfil: contatos e auditoria de acesso (somente contagens)'
+SELECT count(*) AS pacientes,
+       count(telefone) AS com_telefone,
+       count(*) FILTER (WHERE telefone IS NOT NULL AND telefone !~ '^[0-9]{10,11}$') AS telefone_fora_do_formato,
+       count(email) AS com_email,
+       count(*) FILTER (WHERE telefone IS NULL AND email IS NULL) AS sem_nenhum_contato,
+       count(*) FILTER (WHERE atualizado_em > criado_em) AS ja_editados
+FROM pessoas.paciente;
+
+SELECT acao, resultado, count(*) AS registros,
+       count(DISTINCT paciente_id) AS pacientes,
+       count(*) FILTER (WHERE finalidade IS NOT NULL) AS com_finalidade
+FROM auditoria.acesso_dado GROUP BY 1, 2 ORDER BY 1, 2;
