@@ -8,5 +8,6 @@
 - [Regras de acesso](regras-de-acesso.md).
 - [Padrões de saúde e integrações futuras](padroes-saude-e-integracoes.md).
 - [Decisões de arquitetura](adr/README.md).
+- [Fluxo de dados do Gêmeos Saúde](banco/fluxo-de-dados.md).
 
 Referências específicas em `banco/` e `referencias/`; propostas substituídas em `historico/`.
