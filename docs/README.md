@@ -2,6 +2,7 @@
 
 - [Estrutura e início do desenvolvimento](estrutura-do-projeto.md).
 - [Operação local](execucao-local.md).
+- [Cadastro de biometria e integração com o login — proposta](biometria-e-login.md).
 - [Commits, PR, revisão e CI/CD](fluxo-de-trabalho.md).
 - [Contexto e decisões](contexto-e-decisoes.md).
 - [Arquitetura proposta](arquitetura.md).

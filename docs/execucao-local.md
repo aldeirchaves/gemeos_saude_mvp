@@ -98,3 +98,46 @@ docker compose --env-file infra/docker/.env -f infra/docker/compose.yml exec api
 Migrations novas ficam em `db/migrations/V###__descricao.sql`, aplicadas uma vez com
 registro em `public.schema_migrations`; seed em `db/seed/`.
 
+## Login e recuperação de senha (paciente)
+
+1. Usar `scripts\docker.bat dev` (Windows) ou `sh scripts/docker.sh dev` (Linux).
+   A migration V004 cria sessões e códigos de recuperação; o banco existente é preservado.
+2. Cadastrar um paciente **fictício**, com e-mail, pela tela de autocadastro.
+3. Em `/login`, selecionar o município do cadastro e informar CPF e senha. O acesso
+   abre `/perfil` com os dados daquele paciente. Sair revoga a sessão no banco.
+4. Em **Esqueci minha senha**, solicitar a recuperação. O envio de e-mail é **simulado**:
+   para desenvolvimento, o código fica em `/app/.dev-mail/` no container da API.
+   Ler a caixa local com o ambiente em execução:
+
+   ```sh
+   docker compose --env-file infra/docker/.env -f infra/docker/compose.yml -f infra/docker/compose.dev.yml exec api sh -c 'cat /app/.dev-mail/*.json'
+   ```
+
+5. Copiar somente o campo `codigo` do arquivo mais recente para **Tenho um código**,
+   informar e confirmar a nova senha. O código expira em 15 minutos, serve uma vez
+   e uma nova solicitação substitui a anterior. A troca encerra todas as sessões
+   da conta; entrar de novo com a senha nova.
+
+A caixa local contém segredos temporários e e-mails fictícios: não compartilhar seus
+arquivos/prints nem versioná-los (`.dev-mail/` está ignorada). É efêmera, perdida na
+recriação do container. Paciente sem e-mail precisa cadastrar um contato antes de usar
+esse fluxo. A API não confirma se a conta existe nem devolve o código na resposta.
+
+Sessão de 8 horas em cookie `HttpOnly`/`SameSite=Strict`; tokens guardados como hash,
+sem `localStorage`. Alterações exigem origem exata e cabeçalho `X-Gemeos-Client: web`.
+`AUTH_ORIGEM` acompanha `WEB_PORT`: acessar por **localhost**, sem alternar com
+`127.0.0.1`. A identificação fixa `PERFIL_*` não é mais utilizada.
+
+Escopo: login de **paciente**, sem biometria nem perfis profissionais/gestão. Essas
+outras telas ainda são demonstrativas. Para sair, é preciso conexão com a API.
+Antes de disponibilizar para dados reais: decidir provedor de identidade (Keycloak
+segue pendente), implementar entrega/verificação de e-mail, limitar tentativas de
+forma compartilhada, restringir a role do banco e revisar o fluxo de segurança.
+Hoje o limite é em memória por processo e IP visto pela API (o proxy pode agrupar
+vários usuários). A recuperação local é bloqueada fora de `NODE_ENV=development`
+e `AUTH_RECUPERACAO_LOCAL=true`; nenhum e-mail real é enviado.
+
+Rotas da API (`/api` é o prefixo do web): `POST /acesso/entrar`, `/acesso/sair`,
+`/acesso/recuperar` e `/acesso/redefinir`. Login/recuperação recebem
+`{ cpf, municipioId, senha? }`; redefinição recebe `{ codigo, senha }`.
+

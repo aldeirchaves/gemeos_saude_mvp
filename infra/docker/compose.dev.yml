@@ -7,6 +7,7 @@ services:
     init: true
     environment:
       NODE_ENV: development
+      AUTH_RECUPERACAO_LOCAL: "true"
       TSC_WATCHFILE: DynamicPriorityPolling
       TSC_WATCHDIRECTORY: DynamicPriorityPolling
     volumes:

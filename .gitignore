@@ -39,3 +39,6 @@ dist-ssr
 # Cache dos testes de scripts Python
 __pycache__/
 *.py[cod]
+
+# Caixa de recuperação fictícia, somente local
+.dev-mail/
