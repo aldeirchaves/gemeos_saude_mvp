@@ -34,3 +34,6 @@ O que melhora, o que piora e o que precisa ser feito por causa desta decisão.
 - 0004 — Keycloak para autenticação
 - 0005 — CPF como login, UUID como chave interna
 - 0006 — Modelo de dados alinhado ao HL7 FHIR
+
+## ADRs registrados
+- [0007 — Hash de senha com scrypt do Node](0007-hash-de-senha-com-scrypt.md) (proposto)

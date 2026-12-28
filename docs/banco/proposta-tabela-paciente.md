@@ -22,6 +22,26 @@ Relações: `consentimento_lgpd` aponta para `paciente`. `acesso_dado` guarda o 
 **sem chave estrangeira**, porque cada módulo só acessa o próprio schema e porque o registro de
 auditoria deve existir mesmo que o cadastro mude.
 
+## 1.1 Onde fica a senha: tabela própria, no módulo `acesso`
+
+A senha **não** é coluna de `pessoas.paciente`. Ela fica em `acesso.credencial`
+([V003](../../db/migrations/V003__credencial_senha.sql)), uma tabela separada, ligada ao paciente só pelo UUID.
+Isso segue o padrão que o projeto já adota: **separar dado de identidade de dado de acesso**.
+
+- **Quem é a pessoa** (nome, nascimento, contato, CPF) é identificação e vive em `pessoas`. **Como a pessoa entra**
+  (hash da senha, e no futuro tentativas, bloqueio, segundo fator) é acesso e vive em `acesso`.
+- Cada módulo tem schema próprio e só mexe nas próprias tabelas; por isso não há chave estrangeira entre os dois
+  schemas, só o `paciente_id` guardado como UUID.
+- Uma pessoa pode ter mais de um papel (paciente, profissional), e o login não pode depender de um papel
+  ([padroes-saude-e-integracoes.md](../padroes-saude-e-integracoes.md), seção 3).
+- Consultas de cadastro e listagens de pacientes nunca carregam o hash da senha por engano, porque ele nem está na tabela.
+- Permissões e privilégios podem ser diferentes: no futuro, só a role de login precisa ler `acesso.credencial`.
+- Se a autenticação mudar (ADR 0004 propõe Keycloak), a tabela de credencial sai ou é substituída sem tocar no cadastro.
+- Tem o mesmo isolamento por município (coluna `municipio_id` e RLS) e o mesmo `criado_em`/`atualizado_em`.
+
+Campos: `id` (uuid, chave primária), `paciente_id` (uuid, único), `municipio_id` (uuid), `senha_hash` (texto, formato
+`scrypt$...`, nunca a senha), `criado_em`, `atualizado_em`. Decisão sobre o algoritmo: [ADR 0007](../adr/0007-hash-de-senha-com-scrypt.md).
+
 ## 2. Tabela `pessoas.paciente`
 
 Chave primária: `id` (UUID gerado pelo banco). Nenhuma chave estrangeira.
@@ -163,7 +183,7 @@ Não devem ser decididas sozinhas. O que está na migration é só sugestão.
 
 - Biometria facial.
 - Roles do banco, GRANTs e ajuste do usuário da `api` no Compose.
-- Conta de login e senha (módulo `acesso`) e a ligação entre usuário e paciente.
+- Login, sessão e perfis (módulo `acesso`). Só a credencial de senha existe, na V003 (seção 1.1).
 - Tutor e dependentes, endereço, nome social, CNS.
 - Catálogo de municípios e vínculo profissional-paciente.
 - Dados clínicos (módulo `clinico`) e qualquer integração RNDS.

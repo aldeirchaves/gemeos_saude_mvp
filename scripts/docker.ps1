@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('up', 'dev', 'down', 'status', 'logs', 'config', 'migrate', 'doctor')]
+    [ValidateSet('up', 'dev', 'down', 'status', 'logs', 'config', 'migrate', 'doctor', 'verificar-banco')]
     [string]$Action
 )
 
@@ -74,8 +74,14 @@ try {
         'logs'    { $actionArgs = @('logs', '--tail', '80') }
         'config'  { $actionArgs = @('config', '--quiet') }
         'migrate' { $actionArgs = @('run', '--rm', 'migrate') }
+        # Somente leitura: envia scripts/sql/verificar-autocadastro.sql ao psql do contêiner db.
+        'verificar-banco' { $actionArgs = @('exec', '-T', 'db', 'sh', '-c', 'psql -X -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"') }
     }
-    & docker @composeArgs @actionArgs
+    if ($Action -eq 'verificar-banco') {
+        Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'sql/verificar-autocadastro.sql') | & docker @composeArgs @actionArgs
+    } else {
+        & docker @composeArgs @actionArgs
+    }
     if ($LASTEXITCODE -ne 0) {
         throw 'Operacao falhou. Confira o Docker e execute scripts\docker.bat logs. Containers parciais podem permanecer; use descer.bat para parar.'
     }

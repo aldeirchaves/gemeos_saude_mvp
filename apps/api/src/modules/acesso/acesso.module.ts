@@ -1,7 +1,11 @@
 import { Module } from '@nestjs/common';
+import { CredenciaisRepositorio } from './credenciais.repositorio';
 
-// Módulo "acesso": esqueleto. Schema próprio no PostgreSQL ("acesso").
-// Sem regra de negócio nesta etapa. Comunicação com outros módulos
-// somente por interface pública ou eventos (outbox), nunca por tabelas alheias.
-@Module({})
+// Módulo "acesso". Schema próprio no PostgreSQL ("acesso").
+// Nesta etapa só guarda a credencial (hash da senha) criada no autocadastro.
+// Login, sessão e perfis ainda não existem. Outros módulos usam apenas o que é exportado aqui.
+@Module({
+  providers: [CredenciaisRepositorio],
+  exports: [CredenciaisRepositorio],
+})
 export class AcessoModule {}
