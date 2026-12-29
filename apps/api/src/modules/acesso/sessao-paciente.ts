@@ -1,8 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
 // Quem é o paciente que está fazendo a requisição, e de qual município.
-// Quando existir login (Keycloak ou sessão própria), uma nova implementação de IdentificadorPaciente
-// lê a sessão JÁ VALIDADA e devolve estes dois valores. O resto do código não muda.
+// IdentificadorSessao lê o cookie e valida a sessão no banco antes de devolver estes valores.
 // Regra: o município NUNCA vem do corpo, da URL ou de cabeçalho enviado pela tela.
 export interface SessaoPaciente {
   pacienteId: string;
@@ -12,12 +11,13 @@ export interface SessaoPaciente {
 
 export abstract class IdentificadorPaciente {
   // Devolve null quando não há paciente identificado (a api responde 401).
-  abstract identificar(): SessaoPaciente | null;
+  abstract identificar(): SessaoPaciente | null | Promise<SessaoPaciente | null>;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-// PROVISÓRIO, SÓ PARA DESENVOLVIMENTO. Não é autenticação: apenas fixa, por variável de ambiente,
+// Legado não registrado no AcessoModule, mantido apenas para os testes de compatibilidade.
+// Não é autenticação: apenas fixa, por variável de ambiente,
 // "qual paciente fictício" a api deve considerar logado enquanto não existe login. Não aceita nada
 // vindo do cliente (nem cabeçalho), então não dá para trocar de paciente pela rede.
 // Só funciona quando PERFIL_IDENTIFICACAO_DEV=true E NODE_ENV=development. A imagem de produção usa

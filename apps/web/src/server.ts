@@ -39,6 +39,28 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
+    // Mesma origem no navegador, tanto no dev (Vite) quanto no container compilado.
+    if (url.pathname.startsWith('/api/')) {
+      const headers = new Headers();
+      for (const nome of ['content-type', 'cookie', 'origin', 'x-gemeos-client']) {
+        const valor = request.headers.get(nome);
+        if (valor) headers.set(nome, valor);
+      }
+      try {
+        const resposta = await fetch(`http://api:3000${url.pathname.slice(4)}${url.search}`, {
+          method: request.method, headers,
+          body: ['GET', 'HEAD'].includes(request.method) ? undefined : await request.arrayBuffer(),
+          redirect: 'manual', signal: AbortSignal.timeout(15000),
+        });
+        const saida = new Headers(resposta.headers);
+        for (const nome of ['content-encoding', 'content-length', 'transfer-encoding', 'connection']) saida.delete(nome);
+        saida.set('Cache-Control', 'no-store');
+        return new Response(resposta.body, { status: resposta.status, headers: saida });
+      } catch {
+        return Response.json({ mensagem: 'API indisponível. Tente novamente.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+      }
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

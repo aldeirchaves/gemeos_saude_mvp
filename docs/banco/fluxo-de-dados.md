@@ -48,7 +48,7 @@ flowchart LR
 Observações:
 - CPF, data de nascimento e município **não são editáveis**: o pedido que os traga é recusado por inteiro (400).
 - Não há id na URL. O paciente é sempre o da sessão. Paciente de outro município recebe 404.
-- Hoje a identificação é **provisória, só em desenvolvimento**. Login real ainda não existe.
+- O paciente vem da sessão autenticada por CPF/senha; sem sessão, o perfil retorna 401.
 - A auditoria guarda só UUIDs, ação e resultado, sem CPF, nome nem contato.
 
 ## 3. O banco
@@ -68,6 +68,6 @@ Observações:
 |---|---|
 | **Hoje** | `scripts\docker.bat verificar-banco`: consulta somente leitura que mostra só contagens e formatos, sem CPF, nome ou contato. A estrutura das tabelas está em `docs/banco/`. |
 | **Futuro** | Schema `indicadores` (hoje vazio) e dashboards da gestão, alimentados por interfaces públicas dos módulos, sem ler tabelas alheias. Dados agregados por município, com regras de privacidade a definir. |
-| **Ainda não existe** | Login real (Keycloak ou sessão própria, decisão pendente) e biometria facial (só decisões para a reunião, nada implementado). |
+| **Ainda não existe** | Provedor de identidade definitivo e biometria facial (só decisões para a reunião, nada implementado). |
 
 Não há dados reais em nenhum ambiente: tudo é fictício.

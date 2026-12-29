@@ -10,8 +10,8 @@ export class PerfilService {
     private readonly repositorio: PerfilRepositorio,
   ) {}
 
-  private sessao(): SessaoPaciente {
-    const sessao = this.identificador.identificar();
+  private async sessao(): Promise<SessaoPaciente> {
+    const sessao = await this.identificador.identificar();
     if (!sessao) {
       throw new UnauthorizedException({
         erro: 'nao_autenticado',
@@ -27,14 +27,14 @@ export class PerfilService {
   }
 
   async consultar() {
-    const sessao = this.sessao();
+    const sessao = await this.sessao();
     const perfil = await this.repositorio.obter(sessao);
     if (!perfil) this.naoEncontrado();
     return { ...(perfil as Perfil), sessaoProvisoria: sessao.provisoria };
   }
 
   async editar(corpo: unknown) {
-    const sessao = this.sessao();
+    const sessao = await this.sessao();
     const validacao = validarEdicaoPerfil(corpo);
     if (!validacao.ok) {
       throw new BadRequestException({

@@ -1,15 +1,23 @@
 import { Module } from '@nestjs/common';
 import { CredenciaisRepositorio } from './credenciais.repositorio';
-import { IdentificadorPaciente, IdentificadorPacienteDev } from './sessao-paciente';
+import { IdentificadorPaciente } from './sessao-paciente';
+import { IdentificadorSessao } from './identificador-sessao';
+import { IdentidadeModule } from '../pessoas/identidade.module';
+import { AutenticacaoController } from './autenticacao.controller';
+import { AutenticacaoService } from './autenticacao.service';
+import { AutenticacaoRepositorio } from './autenticacao.repositorio';
+import { EntregaRecuperacao } from './entrega-recuperacao';
 
 // Módulo "acesso". Schema próprio no PostgreSQL ("acesso").
-// Nesta etapa guarda a credencial (hash da senha) criada no autocadastro e define quem é o paciente
-// da requisição (IdentificadorPaciente). Login, sessão e perfis ainda não existem; hoje só há a
-// identificação PROVISÓRIA de desenvolvimento. Outros módulos usam apenas o que é exportado aqui.
+// Credenciais, login e sessão de paciente. Outros módulos usam a identidade validada
+// pela interface IdentificadorPaciente, sem consultar tabelas do schema acesso.
 @Module({
+  imports: [IdentidadeModule],
+  controllers: [AutenticacaoController],
   providers: [
     CredenciaisRepositorio,
-    { provide: IdentificadorPaciente, useClass: IdentificadorPacienteDev },
+    AutenticacaoService, AutenticacaoRepositorio, EntregaRecuperacao,
+    { provide: IdentificadorPaciente, useClass: IdentificadorSessao },
   ],
   exports: [CredenciaisRepositorio, IdentificadorPaciente],
 })
