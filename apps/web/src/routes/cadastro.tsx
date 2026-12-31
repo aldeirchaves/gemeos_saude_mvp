@@ -21,8 +21,8 @@ function mascararCpf(valor: string) {
   const d = valor.replace(/\D/g, "").slice(0, 11);
   return d
     .replace(/(\d{3})(\d)/, "$1.$2")
-    .replace(/(\d{3})(\d{3})(\d)/, "$1.$2.$3")
-    .replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
 }
 
 function mascararTelefone(valor: string) {
@@ -163,8 +163,11 @@ function CadastroPage() {
               <CheckCircle2 className="h-12 w-12 text-primary" />
               <h2 className="text-lg font-semibold">Cadastro realizado!</h2>
               <p className="text-sm text-muted-foreground">
-                Sua conta foi criada. O acesso com CPF e senha será liberado em uma próxima etapa.
+                Sua conta foi criada. Agora você já pode entrar com CPF e senha.
               </p>
+              <Button asChild className="mt-2 w-full" size="lg">
+                <Link to="/login">Entrar na conta</Link>
+              </Button>
             </div>
           )}
 
